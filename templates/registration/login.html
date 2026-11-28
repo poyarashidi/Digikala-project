@@ -1,0 +1,18 @@
+{% extends 'base.html' %}
+{% block title %}Login | DijiKala{% endblock %}
+
+{% block content %}
+<h2>🔐 Login</h2>
+
+<form method="post" class="auth-form">
+    {% csrf_token %}
+    {{ form.non_field_errors }}
+    {{ form.as_p }}
+
+    <button type="submit" class="btn">Login</button>
+
+    <p class="auth-link">Don't have an account? 
+        <a href="{% url 'signup' %}">Sign up</a>
+    </p>
+</form>
+{% endblock %}
